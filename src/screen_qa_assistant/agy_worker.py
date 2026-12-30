@@ -471,6 +471,14 @@ class AgyWorker:
         with self._lock:
             if gen != self._generation:
                 return
+            stderr_thread = self._stderr_thread
+
+        if stderr_thread is not None and stderr_thread is not threading.current_thread():
+            stderr_thread.join(timeout=0.5)
+
+        with self._lock:
+            if gen != self._generation:
+                return
             stopped = self._stopped
             was_busy = self._busy
             if was_busy and self._current_image is not None and self._pending_image is None:
