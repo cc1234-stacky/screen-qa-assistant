@@ -1,0 +1,29 @@
+# Local runtime screenshots (never commit personal screen captures!)
+captures/
+*.jpg
+*.jpeg
+*.png
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments & caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs, local env & OS artifacts
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
